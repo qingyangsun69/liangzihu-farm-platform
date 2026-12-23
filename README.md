@@ -231,7 +231,7 @@ README展示完整目录；实际页面按角色和对象授权筛选。相同�
 
 ### 品类溯源展示页（2026 年 12 个品类）
 
-- **页面入口**：`/p/<slug>`（如 `/p/rice-ratoon`、`/p/peach`），移动优先，无需登录；与 `/trace/<code>` 批次卡片并存。
+- **页面入口**：索引页 `/p`（溯源专区，分组展示全部品类二维码卡片）；单品类页 `/p/<slug>`（如 `/p/rice-ratoon`、`/p/peach`），移动优先，无需登录；与 `/trace/<code>` 批次卡片并存。
 - **实现功能**：为 2026 年 12 个种养殖品类提供产品介绍、生产与采收过程、检测与资质状态、食用与保存说明；内容集中在 `src/content/trace-products.ts`，可直接在 GitHub 网页编辑后重新构建发布。
 - **二维码**：`node --env-file=.env.local --import tsx tools/generate-trace-qrcodes.mjs` 在 `public/trace-qr/` 生成每品类一张 PNG；指向 `TRACE_ORIGIN`（默认 `APP_ORIGIN`），正式印刷前须换成固定域名后重新生成。
 - **完成状态**：展示页已实现；品类介绍为农场公开资料，检测与资质状态以农场登记和实际报告为准，不替代 `/trace/<code>` 批次级审核发布链路。
